@@ -1,78 +1,179 @@
-
-
 export default function Home() {
+  const hourlyForecast = [
+    { time: "6:00 AM", icon: "/cloud.png", temp: "25°" },
+    { time: "9:00 AM", icon: "/partly_cloudy.png", temp: "28°" },
+    { time: "12:00 PM", icon: "/sun_big.png", temp: "33°" },
+    { time: "3:00 PM", icon: "/sun_big.png", temp: "34°" },
+    { time: "6:00 PM", icon: "/partly_cloudy.png", temp: "32°" },
+    { time: "9:00 PM", icon: "/partly_cloudy.png", temp: "30°" },
+  ];
+
+  const weeklyForecast = [
+    { day: "Today", icon: "/sun_big.png", condition: "Sunny", high: "36", low: "22" },
+    { day: "Tue", icon: "/sun_big.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Wed", icon: "/partly_cloudy.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Thu", icon: "/cloud.png", condition: "Cloudy", high: "37", low: "21" },
+    { day: "Fri", icon: "/cloud.png", condition: "Cloudy", high: "37", low: "21" },
+    { day: "Sat", icon: "/rain.png", condition: "Rainy", high: "37", low: "21" },
+    { day: "Sun", icon: "/storm.png", condition: "Storm", high: "37", low: "21" },
+  ];
+
   return (
-    <div className="flex w-full h-screen items-center justify-center font-sans">
-      <div className="w-[10%] h-screen black flex justify-center items-center p-6">
-      <div className="w-full h-full bg-color rounded-4xl flex items-center justify-center">
-        
-      </div>
-      </div>
-      <div className="w-[60%] h-screen p-6 gap-6 flex flex-col black">
-      <div className="w-full h-[7%] flex items-center justify-start px-4 bg-color rounded-2xl">
-        <p className="text-white opacity-60">Search for cities</p>
-      </div>
-      <div className="w-full h-[40%] flex items-center justify-center rounded-2xl">
-        <div className="w-1/2 h-full flex flex-col items-center justify-start">
-        <div className="w-full h-1/2 flex flex-col items-start justify-center gap-2 p-8">
-          <h1 className="text-7xl font-bold text-white">Madrid</h1>
-          <p className="text-lg text-white opacity-60">chance of rain 0%</p>
+    <div className="weather-app">
+      {/* Sidebar */}
+      <nav className="sidebar">
+        <div className="sidebar-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M17.5 19a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0-9 0 4.5 4.5 0 1 0 0 9" />
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
         </div>
-        <div className="w-full h-1/2 flex items-center justify-start p-8">
-          <h1 className="text-7xl font-bold text-white">31°C</h1>
+
+        <a className="sidebar-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+            <circle cx="12" cy="12" r="4" />
+          </svg>
+          <span>Weather</span>
+        </a>
+
+        <a className="sidebar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <rect width="18" height="18" x="3" y="3" rx="2" />
+            <path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" />
+          </svg>
+          <span>Cities</span>
+        </a>
+
+        <a className="sidebar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>Map</span>
+        </a>
+
+        <a className="sidebar-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <span>Settings</span>
+        </a>
+      </nav>
+
+      {/* Main Content */}
+      <main className="main-content">
+        {/* Search Bar */}
+        <div className="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>Search for cities</span>
         </div>
+
+        {/* Hero Section */}
+        <div className="hero-section">
+          <div className="hero-info">
+            <h1 className="hero-city">Madrid</h1>
+            <p className="hero-subtitle">Chance of rain: 0%</p>
+            <p className="hero-temp">31°</p>
+          </div>
+          <img src="/sun_big.png" alt="Sunny" className="hero-icon" />
         </div>
-        <div className="w-1/2 h-full flex items-center justify-center">
-        <img src="sun.png" alt="weather icon" className="w-2/3 h-2/3 object-contain"/>
-        </div>
-      </div>
-      <div className="w-full h-[30%] flex flex-col items-start justify-start bg-color rounded-2xl p-4">
-        <p className="text-white opacity-60 mb-4 text-lg">Today's Forecast</p>
-        <div className="flex w-full overflow-x-auto justify-between px-12">
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">9 AM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">28°C</p>
-          </div>
-          <div className="w-[2px] h-[90%] black opacity-30"></div>
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">10 AM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">29°C</p>
-          </div>
-          <div className="w-[2px] h-[90%] black opacity-30"></div>
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">11 AM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">30°C</p>
-          </div>
-          <div className="w-[2px] h-[90%] black opacity-30"></div>
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">12 PM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">31°C</p>
-          </div>
-          <div className="w-[2px] h-[90%] black opacity-30"></div>
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">1 PM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">30°C</p>
-          </div>
-          <div className="w-[2px] h-[90%] black opacity-30"></div>
-          <div className="flex flex-col items-center gap-4 min-w-fit">
-            <p className="text-white text-lg opacity-60">2 PM</p>
-            <img src="sun.png" alt="weather" className="w-12 h-12"/>
-            <p className="text-white text-lg">30°C</p>
+
+        {/* Today's Forecast */}
+        <div className="forecast-card">
+          <h2 className="forecast-card-title">Today&apos;s Forecast</h2>
+          <div className="forecast-hourly">
+            {hourlyForecast.map((item, i) => (
+              <div className="forecast-hour" key={i}>
+                <span className="time">{item.time}</span>
+                <img src={item.icon} alt="weather" />
+                <span className="temp">{item.temp}</span>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-      <div className="w-full h-[30%] flex items-center justify-center bg-color rounded-2xl">
-      </div>
-      </div>
-      <div className="w-[30%] h-screen black p-6 flex justify-center items-end">
-      <div className="w-full h-[90%] flex items-center justify-center bg-color rounded-2xl">
-      </div>
-      </div>
+
+        {/* Air Conditions */}
+        <div className="air-conditions">
+          <div className="air-conditions-header">
+            <h2 className="air-conditions-title">Air Conditions</h2>
+            <button className="see-more-btn">See more</button>
+          </div>
+          <div className="air-grid">
+            <div className="air-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z" />
+              </svg>
+              <div className="air-item-info">
+                <span className="air-item-label">Real Feel</span>
+                <span className="air-item-value">30°</span>
+              </div>
+            </div>
+
+            <div className="air-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+              </svg>
+              <div className="air-item-info">
+                <span className="air-item-label">Wind</span>
+                <span className="air-item-value">0.2 km/h</span>
+              </div>
+            </div>
+
+            <div className="air-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z" />
+              </svg>
+              <div className="air-item-info">
+                <span className="air-item-label">Chance of rain</span>
+                <span className="air-item-value">0%</span>
+              </div>
+            </div>
+
+            <div className="air-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <div className="air-item-info">
+                <span className="air-item-label">UV Index</span>
+                <span className="air-item-value">3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* 7-Day Forecast Panel */}
+      <aside className="weekly-panel">
+        <h2 className="weekly-title">7-Day Forecast</h2>
+        <div className="weekly-list">
+          {weeklyForecast.map((item, i) => (
+            <div className="weekly-row" key={i}>
+              <span className="weekly-day">{item.day}</span>
+              <div className="weekly-icon-wrap">
+                <img src={item.icon} alt={item.condition} />
+                <span className="weekly-condition">{item.condition}</span>
+              </div>
+              <div className="weekly-temps">
+                <span className="weekly-high">{item.high}</span>
+                <span className="weekly-low">/{item.low}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
     </div>
-    );
+  );
 }
