@@ -1,25 +1,25 @@
 export default function Home() {
   const hourlyForecast = [
-    { time: "6:00 AM", icon: "/cloud.png", temp: "25°" },
-    { time: "9:00 AM", icon: "/partly_cloudy.png", temp: "28°" },
-    { time: "12:00 PM", icon: "/sun_big.png", temp: "33°" },
-    { time: "3:00 PM", icon: "/sun_big.png", temp: "34°" },
-    { time: "6:00 PM", icon: "/partly_cloudy.png", temp: "32°" },
-    { time: "9:00 PM", icon: "/partly_cloudy.png", temp: "30°" },
+    { time: "6:00 AM", icon: "/sun.png", temp: "25°" },
+    { time: "9:00 AM", icon: "/sun.png", temp: "28°" },
+    { time: "12:00 PM", icon: "/sun.png", temp: "33°" },
+    { time: "3:00 PM", icon: "/sun.png", temp: "34°" },
+    { time: "6:00 PM", icon: "/sun.png", temp: "32°" },
+    { time: "9:00 PM", icon: "/sun.png", temp: "30°" },
   ];
 
   const weeklyForecast = [
-    { day: "Today", icon: "/sun_big.png", condition: "Sunny", high: "36", low: "22" },
-    { day: "Tue", icon: "/sun_big.png", condition: "Sunny", high: "37", low: "21" },
-    { day: "Wed", icon: "/partly_cloudy.png", condition: "Sunny", high: "37", low: "21" },
-    { day: "Thu", icon: "/cloud.png", condition: "Cloudy", high: "37", low: "21" },
-    { day: "Fri", icon: "/cloud.png", condition: "Cloudy", high: "37", low: "21" },
-    { day: "Sat", icon: "/rain.png", condition: "Rainy", high: "37", low: "21" },
-    { day: "Sun", icon: "/storm.png", condition: "Storm", high: "37", low: "21" },
+    { day: "Today", icon: "/sun.png", condition: "Sunny", high: "36", low: "22" },
+    { day: "Tue", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Wed", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Thu", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Fri", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Sat", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
+    { day: "Sun", icon: "/sun.png", condition: "Sunny", high: "37", low: "21" },
   ];
 
   return (
-    <div className="weather-app">
+    <div className="dashboard-layout">
       {/* Sidebar */}
       <nav className="sidebar">
         <div className="sidebar-logo">
@@ -43,8 +43,12 @@ export default function Home() {
 
         <a className="sidebar-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="2" />
-            <path d="M3 9h18" /><path d="M3 15h18" /><path d="M9 3v18" />
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <line x1="3" y1="6" x2="3.01" y2="6" />
+            <line x1="3" y1="12" x2="3.01" y2="12" />
+            <line x1="3" y1="18" x2="3.01" y2="18" />
           </svg>
           <span>Cities</span>
         </a>
@@ -83,7 +87,7 @@ export default function Home() {
             <p className="hero-subtitle">Chance of rain: 0%</p>
             <p className="hero-temp">31°</p>
           </div>
-          <img src="/sun_big.png" alt="Sunny" className="hero-icon" />
+          <img src="/sun.png" alt="Sunny" className="hero-icon" />
         </div>
 
         {/* Today's Forecast */}
@@ -93,7 +97,7 @@ export default function Home() {
             {hourlyForecast.map((item, i) => (
               <div className="forecast-hour" key={i}>
                 <span className="time">{item.time}</span>
-                <img src={item.icon} alt="weather" />
+                <img src={item.icon} alt="weather" className="weather-icon" />
                 <span className="temp">{item.temp}</span>
               </div>
             ))}
@@ -163,7 +167,7 @@ export default function Home() {
             <div className="weekly-row" key={i}>
               <span className="weekly-day">{item.day}</span>
               <div className="weekly-icon-wrap">
-                <img src={item.icon} alt={item.condition} />
+                <img src={item.icon} alt={item.condition} className="weather-icon" />
                 <span className="weekly-condition">{item.condition}</span>
               </div>
               <div className="weekly-temps">

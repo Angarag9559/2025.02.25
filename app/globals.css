@@ -8,15 +8,15 @@
 }
 
 :root {
-  --bg-base: #1a1f2e;
+  --bg-base: #0f1320;
+  --bg-outer: #1a1f2e;
   --bg-card: #202737;
   --bg-card-hover: #263044;
-  --bg-input: #263044;
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.55);
+  --text-secondary: rgba(255, 255, 255, 0.5);
   --accent-blue: #4a90d9;
   --accent-teal: #48b5a0;
-  --divider: rgba(255, 255, 255, 0.08);
+  --divider: rgba(255, 255, 255, 0.07);
 }
 
 * {
@@ -25,49 +25,63 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
 body {
   background: var(--bg-base);
   color: var(--text-primary);
   font-family: 'Geist', Arial, Helvetica, sans-serif;
-  min-height: 100vh;
-  overflow: hidden;
 }
 
-/* ===== LAYOUT ===== */
-.weather-app {
+/* Next.js wrapper fix */
+body > div {
+  height: 100%;
+}
+
+/* ===== DASHBOARD LAYOUT ===== */
+.dashboard-layout {
   display: flex;
-  width: 100vw;
-  height: 100vh;
-  padding: 16px;
-  gap: 0;
+  flex-direction: row;
+  height: 100%;
+  padding: 32px;
+  gap: 24px;
+  align-items: stretch;
 }
 
 /* ===== SIDEBAR ===== */
 .sidebar {
-  width: 80px;
+  width: 100px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 0;
-  gap: 8px;
+  padding: 32px 0;
+  gap: 10px;
   flex-shrink: 0;
+  background: var(--bg-card);
+  border-radius: 20px;
+  border: 1px solid var(--divider);
 }
 
 .sidebar-logo {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
   background: linear-gradient(135deg, #4a90d9, #48b5a0);
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 40px;
   box-shadow: 0 4px 16px rgba(74, 144, 217, 0.3);
 }
 
 .sidebar-logo svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: white;
 }
 
@@ -75,26 +89,23 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 12px 8px;
+  gap: 8px;
+  padding: 24px 16px;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.2s ease;
-  width: 64px;
+  width: 90px;
   text-decoration: none;
 }
 
-.sidebar-item:hover {
+.sidebar-item:hover,
+.sidebar-item.active {
   background: var(--bg-card-hover);
 }
 
-.sidebar-item.active {
-  background: var(--bg-card);
-}
-
 .sidebar-item svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   color: var(--text-secondary);
   transition: color 0.2s ease;
 }
@@ -104,7 +115,7 @@ body {
 }
 
 .sidebar-item span {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--text-secondary);
   font-weight: 500;
   letter-spacing: 0.3px;
@@ -119,21 +130,23 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 0 16px;
+  gap: 24px;
   min-width: 0;
+  height: 100%;
+  overflow-y: auto;
 }
 
 /* ===== SEARCH BAR ===== */
 .search-bar {
   background: var(--bg-card);
-  border-radius: 14px;
-  padding: 14px 20px;
+  border-radius: 12px;
+  padding: 14px 22px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   border: 1px solid var(--divider);
   transition: border-color 0.2s ease;
+  flex-shrink: 0;
 }
 
 .search-bar:hover {
@@ -157,8 +170,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 12px;
-  min-height: 180px;
+  padding: 60px 120px;
+  flex-shrink: 0;
 }
 
 .hero-info {
@@ -177,11 +190,11 @@ body {
 .hero-subtitle {
   font-size: 14px;
   color: var(--text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: 120px;
 }
 
 .hero-temp {
-  font-size: 56px;
+  font-size: 52px;
   font-weight: 700;
   letter-spacing: -2px;
 }
@@ -190,30 +203,26 @@ body {
   width: 180px;
   height: 180px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 24px rgba(255, 200, 50, 0.25));
-  animation: float 4s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 4px 16px rgba(255, 200, 50, 0.15));
 }
 
 /* ===== TODAY'S FORECAST ===== */
 .forecast-card {
   background: var(--bg-card);
-  border-radius: 16px;
-  padding: 20px 24px;
+  border-radius: 18px;
+  padding: 28px 32px;
   border: 1px solid var(--divider);
+  flex-shrink: 0;
 }
 
 .forecast-card-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
   letter-spacing: 1.2px;
-  margin-bottom: 16px;
+  margin-bottom: 24px;
 }
 
 .forecast-hourly {
@@ -236,28 +245,30 @@ body {
 }
 
 .forecast-hour .time {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
-.forecast-hour img {
-  width: 40px;
-  height: 40px;
+.forecast-hour .weather-icon {
+  width: 64px;
+  height: 64px;
   object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 .forecast-hour .temp {
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 600;
 }
 
 /* ===== AIR CONDITIONS ===== */
 .air-conditions {
   background: var(--bg-card);
-  border-radius: 16px;
-  padding: 20px 24px;
+  border-radius: 18px;
+  padding: 28px 32px;
   border: 1px solid var(--divider);
+  flex-shrink: 0;
 }
 
 .air-conditions-header {
@@ -268,7 +279,7 @@ body {
 }
 
 .air-conditions-title {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
@@ -279,9 +290,9 @@ body {
   background: linear-gradient(135deg, #4a90d9, #48b5a0);
   border: none;
   color: white;
-  padding: 8px 18px;
+  padding: 10px 22px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -296,7 +307,7 @@ body {
 .air-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px 40px;
+  gap: 24px 48px;
 }
 
 .air-item {
@@ -306,8 +317,8 @@ body {
 }
 
 .air-item svg {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   color: var(--text-secondary);
   margin-top: 2px;
   flex-shrink: 0;
@@ -320,51 +331,49 @@ body {
 }
 
 .air-item-label {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--text-secondary);
   font-weight: 500;
 }
 
 .air-item-value {
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.5px;
 }
 
 /* ===== 7-DAY FORECAST PANEL ===== */
 .weekly-panel {
-  width: 280px;
+  width: 30%;
   background: var(--bg-card);
-  border-radius: 16px;
-  padding: 24px 20px;
+  border-radius: 20px;
+  padding: 36px 32px;
   border: 1px solid var(--divider);
   display: flex;
   flex-direction: column;
-  flex-shrink: 0;
-  margin: 0;
-  height: fit-content;
-  align-self: stretch;
 }
 
 .weekly-title {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 1.2px;
-  margin-bottom: 20px;
+  letter-spacing: 1.5px;
+  margin-bottom: 28px;
 }
 
 .weekly-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
+  flex: 1;
+  justify-content: space-between;
 }
 
 .weekly-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
   align-items: center;
-  padding: 14px 0;
+  padding: 36px 0;
   border-bottom: 1px solid var(--divider);
 }
 
@@ -373,45 +382,44 @@ body {
 }
 
 .weekly-day {
-  width: 50px;
-  font-size: 14px;
+  font-size: 22px;
+  font-weight: 600;
   color: var(--text-secondary);
-  font-weight: 500;
+  text-align: left;
 }
 
 .weekly-icon-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1;
+  justify-content: center;
+  gap: 16px;
 }
 
-.weekly-icon-wrap img {
-  width: 32px;
-  height: 32px;
+.weather-icon {
+  width: 64px;
+  height: 64px;
   object-fit: contain;
+  mix-blend-mode: screen;
 }
 
 .weekly-condition {
-  font-size: 14px;
+  font-size: 20px;
   font-weight: 600;
 }
 
 .weekly-temps {
   display: flex;
-  align-items: baseline;
-  gap: 2px;
-  width: 60px;
   justify-content: flex-end;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .weekly-high {
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 700;
 }
 
 .weekly-low {
-  font-size: 13px;
+  font-size: 20px;
   color: var(--text-secondary);
-  font-weight: 500;
 }
